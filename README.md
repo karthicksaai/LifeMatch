@@ -35,31 +35,6 @@ npm start
 
 <hr>
 
-### Screenshots
-
-<p align="center">
-  <img src="./Screenshots/1.jpeg" alt="image"/>
-</p>
-
-<p align="center">
-  <img src="./Screenshots/2.jpeg" alt="image"/>
-</p>
-
-<p align="center">
-  <img src="./Screenshots/3.jpeg" alt="image"/>
-</p>
-
-<p align="center">
-  <img src="./Screenshots/4.jpeg" alt="image"/>
-</p>
-
-<p align="center">
-  <img src="./Screenshots/5.jpeg" alt="image"/>
-</p>
-
-<p align="center">
-  <img src="./Screenshots/6.jpeg" alt="image"/>
-</p>
 
 <hr>
 
