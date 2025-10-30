@@ -1,70 +1,69 @@
-# 🧩 OrganEase System Architecture — ER Diagram
+# 🧩 LifeMatch ER Diagram
 
 ```mermaid
 erDiagram
-    USERS {
-        STRING _id PK "Primary Key"
-        STRING name
-        STRING email "Unique"
-        STRING password
-        NUMBER userRole
-        NUMBER phoneNumber
-        STRING userImage "default: user.png"
-        BOOLEAN verified "default: false"
-        STRING secretKey
-        ARRAY history
-        DATE createdAt
-        DATE updatedAt
+    users {
+        string id PK
+        string name
+        string email
+        string password
+        int userRole
+        int phoneNumber
+        string userImage
+        boolean verified
+        string secretKey
+        string history
+        date createdAt
+        date updatedAt
     }
 
-    CATEGORIES {
-        STRING _id PK "Primary Key"
-        STRING cName
-        STRING cDescription
-        STRING cImage
-        STRING cStatus
-        DATE createdAt
-        DATE updatedAt
+    categories {
+        string id PK
+        string cName
+        string cDescription
+        string cImage
+        string cStatus
+        date createdAt
+        date updatedAt
     }
 
-    PRODUCTS {
-        STRING _id PK "Primary Key"
-        NUMBER pName
-        STRING pDescription
-        NUMBER pPrice
-        NUMBER pSold
-        NUMBER pQuantity
-        STRING pOffer
-        ARRAY pImages
-        STRING pStatus
-        DATE createdAt
-        DATE updatedAt
-        OBJECTID pCategory FK "→ CATEGORIES._id"
+    products {
+        string id PK
+        string pName
+        string pDescription
+        int pPrice
+        int pSold
+        int pQuantity
+        string pOffer
+        string pImages
+        string pStatus
+        date createdAt
+        date updatedAt
+        string pCategory FK
     }
 
-    ORDERS {
-        STRING _id PK "Primary Key"
-        ARRAY allProduct "→ PRODUCTS._id (with quantity)"
-        OBJECTID user FK "→ USERS._id"
-        NUMBER amount
-        STRING transactionId
-        STRING address
-        NUMBER phone
-        STRING status "enum: Not processed|Under Scrutiny|Request Accepted|Expired|Cancelled"
-        DATE createdAt
-        DATE updatedAt
+    orders {
+        string id PK
+        string allProduct
+        string user FK
+        int amount
+        string transactionId
+        string address
+        int phone
+        string status
+        date createdAt
+        date updatedAt
     }
 
-    CUSTOMIZES {
-        STRING _id PK "Primary Key"
-        STRING slideImage
-        NUMBER firstShow "default: 0"
-        DATE createdAt
-        DATE updatedAt
+    customizes {
+        string id PK
+        string slideImage
+        int firstShow
+        date createdAt
+        date updatedAt
     }
 
-    %% Relationships
-    USERS ||--o{ ORDERS : "places"
-    ORDERS ||--|{ PRODUCTS : "contains"
-    USERS ||--o{ PRODUCTS : "reviews"
-    CATEGORIES ||--o{ PRODUCTS : "classifies"
+    users ||--o{ orders : places
+    orders ||--|{ products : contains
+    users ||--o{ products : reviews
+    categories ||--o{ products : classifies
